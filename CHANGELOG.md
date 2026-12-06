@@ -2,6 +2,14 @@
 
 Notable infrastructure changes to the lab, newest first.
 
+## 2026-11-26
+
+- Wi-Fi network firewall policies tightened: Wi-Fi is now blocked from both wired lab networks, with a single device-based exception that allows return traffic only. A broad rule allowing any internal device to reach that device was removed.
+
+## 2026-11-24
+
+- Proxmox node: the onboard Intel NIC (e1000e) hung and took the node and its guests offline, including the honeypot firewall. Segmentation offloads (TSO/GSO) disabled persistently as the fix. The backup server and automation containers now start at boot in an explicit order.
+
 ## 2026-11-22
 
 - DMZ honeypot went live: T-Pot on a dedicated laptop behind the pfSense firewall VM, with Suricata IDS on the firewall and default-deny, rate-limited egress. See section 7 of the documentation.
