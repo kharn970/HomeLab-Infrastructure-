@@ -2,6 +2,18 @@
 
 Notable infrastructure changes to the lab, newest first.
 
+## 2026-12-13
+
+- Automation server (n8n) upgraded from 2.38.7 to 2.49.9, the current patched 2.x release, picking up the security fixes published since September. A full backup and a workflow and credential export were taken first and verified by SHA-256 in three locations, and the container was snapshotted before the change.
+- The first upgrade attempt failed when the container's 10 GiB disk filled up during the install. Rolled back to the snapshot, grew the disk to 20 GiB, cleared the package cache and retried successfully. All workflows were confirmed present after the upgrade.
+- Automation service hardened: it now restarts automatically on failure, its data directory is pinned so maintenance commands and the service always use the same database, and outbound usage telemetry is off.
+- n8n 3.0 supports only Docker-based installs, so moving the automation server to the official container image is planned before upgrading to 3.x.
+
+- ## 2026-11-29
+
+- Honeypot sensor: NVMe power saving (APST and PCIe ASPM) disabled after the SSD dropped off the PCIe bus and left the sensor unresponsive for about 45 hours. Drive health checked (no media errors); the outage window is excluded from the 30-day statistics.
+- Honeypot firewall: blocked one hosting network's address range at the WAN after it generated about 90% of all events (RDP brute force rotating across ten addresses, plus SYN flooding). The rule covers TCP and UDP and sits above the honeypot's port forwards.
+
 ## 2026-11-26
 
 - Wi-Fi network firewall policies tightened: Wi-Fi is now blocked from both wired lab networks, with a single device-based exception that allows return traffic only. A broad rule allowing any internal device to reach that device was removed.
